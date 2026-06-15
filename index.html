@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 日报 · 2026年05月31日</title>
+<style>
+  :root {
+    --primary: #00c9ff;
+    --secondary: #92fe9d;
+    --accent: #0066cc;
+    --dark: #030d1a;
+    --dark2: #071428;
+    --dark3: #0a1f3a;
+    --card-bg: rgba(10, 30, 60, 0.75);
+    --card-border: rgba(0, 201, 255, 0.2);
+    --text-primary: #e8f4fd;
+    --text-secondary: #8ab8d4;
+    --text-muted: #4a7fa0;
+    --chip-bg: rgba(0, 102, 204, 0.3);
+    --chip-text: #5bc8f5;
+    --font: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(0, 201, 255, 0.1);
+    --shadow-hover: 0 8px 40px rgba(0, 201, 255, 0.22);
+    --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    /* section colors */
+    --model-color: #00c9ff;
+    --product-color: #92fe9d;
+    --industry-color: #ffd700;
+    --paper-color: #ff7eb3;
+    --tip-color: #b794f4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.7;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% 10%, rgba(0,100,200,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 80%, rgba(0,201,255,0.10) 0%, transparent 50%),
+      radial-gradient(ellipse 50% 60% at 50% 100%, rgba(0,50,120,0.18) 0%, transparent 70%);
+  }
+
+  /* =================== HERO =================== */
+  .hero {
+    background: linear-gradient(135deg, #020e1e 0%, #041830 35%, #062849 60%, #061e3a 100%);
+    border-bottom: 1px solid rgba(0,201,255,0.15);
+    position: relative;
+    overflow: hidden;
+    padding: 48px 20px 40px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 120% 80% at 50% -20%, rgba(0,150,255,0.2) 0%, transparent 65%),
+      radial-gradient(ellipse 80% 60% at 80% 110%, rgba(0,201,255,0.12) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(0,201,255,0.12);
+    border: 1px solid rgba(0,201,255,0.35);
+    border-radius: 100px;
+    padding: 5px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-title {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-date {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  .stat-total {
+    background: linear-gradient(135deg, rgba(0,201,255,0.18), rgba(0,201,255,0.08));
+    border: 1.5px solid rgba(0,201,255,0.4);
+    border-radius: 12px;
+    padding: 14px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 100px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-total::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  }
+
+  .stat-total .num {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-total .label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .stat-card {
+    background: rgba(10,30,60,0.6);
+    border: 1px solid rgba(0,201,255,0.15);
+    border-radius: 12px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 130px;
+    transition: border-color var(--transition);
+  }
+
+  .stat-card:hover { border-color: rgba(0,201,255,0.4); }
+
+  .stat-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .stat-info .s-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+    line-height: 1.3;
+  }
+
+  .stat-info .s-count {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* =================== NAV =================== */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(3, 13, 26, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,201,255,0.15);
+    padding: 0 20px;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 10px 0;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: all var(--transition);
+    flex-shrink: 0;
+  }
+
+  .nav-link:hover {
+    color: var(--primary);
+    background: rgba(0,201,255,0.1);
+    border-color: rgba(0,201,255,0.3);
+  }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+
+  /* =================== MAIN CONTENT =================== */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* =================== SECTION =================== */
+  .section {
+    margin-bottom: 60px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(0,201,255,0.12);
+    position: relative;
+  }
+
+  .section-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    border-radius: 2px;
+  }
+
+  .section-icon {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    flex: 1;
+  }
+
+  .section-count {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+
+  /* =================== CARD GRID =================== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(0,201,255,0.4);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .card-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+    background: rgba(0,201,255,0.1);
+    border: 1px solid rgba(0,201,255,0.25);
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .source-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--chip-bg);
+    border: 1px solid rgba(91,200,245,0.2);
+    border-radius: 100px;
+    padding: 2px 10px;
+    font-size: 11px;
+    color: var(--chip-text);
+    white-space: nowrap;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-summary {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 6px;
+    border-top: 1px solid rgba(0,201,255,0.08);
+    margin-top: auto;
+  }
+
+  .read-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--primary);
+    border: 1px solid rgba(0,201,255,0.35);
+    background: rgba(0,201,255,0.08);
+    transition: all var(--transition);
+    letter-spacing: 0.3px;
+  }
+
+  .read-btn:hover {
+    background: rgba(0,201,255,0.2);
+    border-color: var(--primary);
+    box-shadow: 0 0 16px rgba(0,201,255,0.25);
+    color: #fff;
+  }
+
+  .read-btn svg {
+    width: 12px; height: 12px;
+    transition: transform var(--transition);
+  }
+
+  .read-btn:hover svg { transform: translate(2px, -2px); }
+
+  /* =================== SECTION THEMES =================== */
+  /* 模型 */
+  #sec-models .section-header { border-bottom-color: rgba(0,201,255,0.15); }
+  #sec-models .section-header::after { background: var(--model-color); }
+  #sec-models .section-title { color: var(--model-color); }
+  #sec-models .section-count { background: rgba(0,201,255,0.15); color: var(--model-color); }
+  #sec-models .card { border-top-color: rgba(0,201,255,0.3); }
+  #sec-models .card::before { background: linear-gradient(90deg, transparent, var(--model-color), transparent); }
+  #sec-models .card-num { background: rgba(0,201,255,0.12); border-color: rgba(0,201,255,0.3); color: var(--model-color); }
+
+  /* 产品 */
+  #sec-products .section-header::after { background: var(--product-color); }
+  #sec-products .section-title { color: var(--product-color); }
+  #sec-products .section-count { background: rgba(146,254,157,0.12); color: var(--product-color); }
+  #sec-products .card-num { background: rgba(146,254,157,0.1); border-color: rgba(146,254,157,0.3); color: var(--product-color); }
+  #sec-products .card::before { background: linear-gradient(90deg, transparent, var(--product-color), transparent); }
+  #sec-products .read-btn { color: var(--product-color); border-color: rgba(146,254,157,0.3); background: rgba(146,254,157,0.06); }
+  #sec-products .read-btn:hover { background: rgba(146,254,157,0.18); border-color: var(--product-color); color: #fff; box-shadow: 0 0 16px rgba(146,254,157,0.22); }
+
+  /* 行业 */
+  #sec-industry .section-header::after { background: var(--industry-color); }
+  #sec-industry .section-title { color: var(--industry-color); }
+  #sec-industry .section-count { background: rgba(255,215,0,0.12); color: var(--industry-color); }
+  #sec-industry .card-num { background: rgba(255,215,0,0.1); border-color: rgba(255,215,0,0.3); color: var(--industry-color); }
+  #sec-industry .card::before { background: linear-gradient(90deg, transparent, var(--industry-color), transparent); }
+  #sec-industry .read-btn { color: var(--industry-color); border-color: rgba(255,215,0,0.3); background: rgba(255,215,0,0.06); }
+  #sec-industry .read-btn:hover { background: rgba(255,215,0,0.18); border-color: var(--industry-color); color: #fff; box-shadow: 0 0 16px rgba(255,215,0,0.22); }
+
+  /* 论文 */
+  #sec-paper .section-header::after { background: var(--paper-color); }
+  #sec-paper .section-title { color: var(--paper-color); }
+  #sec-paper .section-count { background: rgba(255,126,179,0.12); color: var(--paper-color); }
+  #sec-paper .card-num { background: rgba(255,126,179,0.1); border-color: rgba(255,126,179,0.3); color: var(--paper-color); }
+  #sec-paper .card::before { background: linear-gradient(90deg, transparent, var(--paper-color), transparent); }
+  #sec-paper .read-btn { color: var(--paper-color); border-color: rgba(255,126,179,0.3); background: rgba(255,126,179,0.06); }
+  #sec-paper .read-btn:hover { background: rgba(255,126,179,0.18); border-color: var(--paper-color); color: #fff; box-shadow: 0 0 16px rgba(255,126,179,0.22); }
+
+  /* 技巧 */
+  #sec-tips .section-header::after { background: var(--tip-color); }
+  #sec-tips .section-title { color: var(--tip-color); }
+  #sec-tips .section-count { background: rgba(183,148,244,0.12); color: var(--tip-color); }
+  #sec-tips .card-num { background: rgba(183,148,244,0.1); border-color: rgba(183,148,244,0.3); color: var(--tip-color); }
+  #sec-tips .card::before { background: linear-gradient(90deg, transparent, var(--tip-color), transparent); }
+  #sec-tips .read-btn { color: var(--tip-color); border-color: rgba(183,148,244,0.3); background: rgba(183,148,244,0.06); }
+  #sec-tips .read-btn:hover { background: rgba(183,148,244,0.18); border-color: var(--tip-color); color: #fff; box-shadow: 0 0 16px rgba(183,148,244,0.22); }
+
+  /* =================== FOOTER =================== */
+  .footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+    border-top: 1px solid rgba(0,201,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .footer-text {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .footer-text a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition);
+  }
+
+  .footer-text a:hover { color: var(--primary); }
+
+  /* =================== RESPONSIVE =================== */
+  @media (max-width: 600px) {
+    .hero { padding: 32px 16px 28px; }
+    .main { padding: 28px 16px 40px; }
+    .sticky-nav { padding: 0 12px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 10px; }
+    .stat-total .num { font-size: 28px; }
+  }
+
+  /* =================== SCROLLBAR =================== */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--dark2); }
+  ::-webkit-scrollbar-thumb { background: rgba(0,201,255,0.3); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0,201,255,0.5); }
+
+  /* no paper msg */
+  .empty-section {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    padding: 40px 20px;
+    border: 1px dashed rgba(0,201,255,0.15);
+    border-radius: var(--radius);
+  }
+</style>
+</head>
+<body>
+
+<!-- =================== HERO =================== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🔥 AI Daily Report</div>
+    <h1 class="hero-title">AI 日报</h1>
+    <p class="hero-date" id="hero-date">2026年05月31日 · 数据窗口 2026-05-30 至 2026-05-31</p>
+
+    <div class="hero-stats">
+      <div class="stat-total">
+        <span class="num" id="total-count">16</span>
+        <span class="label">总条数</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-dot" style="background:var(--model-color);box-shadow:0 0 6px var(--model-color)"></span>
+        <div class="stat-info">
+          <span class="s-label">模型发布/更新</span>
+          <span class="s-count" style="color:var(--model-color)">2</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-dot" style="background:var(--product-color);box-shadow:0 0 6px var(--product-color)"></span>
+        <div class="stat-info">
+          <span class="s-label">产品发布/更新</span>
+          <span class="s-count" style="color:var(--product-color)">1</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-dot" style="background:var(--industry-color);box-shadow:0 0 6px var(--industry-color)"></span>
+        <div class="stat-info">
+          <span class="s-label">行业动态</span>
+          <span class="s-count" style="color:var(--industry-color)">6</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-dot" style="background:var(--paper-color);box-shadow:0 0 6px var(--paper-color)"></span>
+        <div class="stat-info">
+          <span class="s-label">论文研究</span>
+          <span class="s-count" style="color:var(--paper-color)">0</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-dot" style="background:var(--tip-color);box-shadow:0 0 6px var(--tip-color)"></span>
+        <div class="stat-info">
+          <span class="s-label">技巧与观点</span>
+          <span class="s-count" style="color:var(--tip-color)">5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== NAV =================== -->
+<nav class="sticky-nav" aria-label="版块导航">
+  <div class="nav-inner">
+    <a class="nav-link" href="#sec-models"><span class="nav-dot" style="background:var(--model-color)"></span>模型发布/更新 <span style="color:var(--model-color);font-weight:700">2</span></a>
+    <a class="nav-link" href="#sec-products"><span class="nav-dot" style="background:var(--product-color)"></span>产品发布/更新 <span style="color:var(--product-color);font-weight:700">1</span></a>
+    <a class="nav-link" href="#sec-industry"><span class="nav-dot" style="background:var(--industry-color)"></span>行业动态 <span style="color:var(--industry-color);font-weight:700">6</span></a>
+    <a class="nav-link" href="#sec-paper"><span class="nav-dot" style="background:var(--paper-color)"></span>论文研究 <span style="color:var(--paper-color);font-weight:700">0</span></a>
+    <a class="nav-link" href="#sec-tips"><span class="nav-dot" style="background:var(--tip-color)"></span>技巧与观点 <span style="color:var(--tip-color);font-weight:700">5</span></a>
+  </div>
+</nav>
+
+<!-- =================== MAIN =================== -->
+<main class="main">
+
+  <!-- 1. 模型发布/更新 -->
+  <section class="section" id="sec-models">
+    <div class="section-header">
+      <span class="section-icon">🤖</span>
+      <h2 class="section-title">模型发布/更新</h2>
+      <span class="section-count">2 条</span>
+    </div>
+    <div class="card-grid">
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">1</span>
+          <h3 class="card-title">Nano Banana Pro 与 Nano Banana 2 正式发布</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">🐦 X：Google AI for Developers</span>
+        </div>
+        <p class="card-summary">Google Nano Banana Pro（gemini-3-pro-image）和 Nano Banana 2（gemini-3.1-flash-image）现已通过 Gemini API 正式投入生产使用，社区已涌现多个优秀示例展示两款模型的实际能力。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://x.com/googleaidevs/status/2060685345738375640" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">2</span>
+          <h3 class="card-title">小即是美：阶跃星辰开源多模态模型发布</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">🐦 X：阶跃星辰 StepFun</span>
+        </div>
+        <p class="card-summary">阶跃星辰发布新款小型开源多模态模型，强调"小即是美"的设计理念，致力于以更精简的参数规模实现高质量的多模态理解与生成能力。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://x.com/StepFun_ai/status/2060678753030947226" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 2. 产品发布/更新 -->
+  <section class="section" id="sec-products">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <h2 class="section-title">产品发布/更新</h2>
+      <span class="section-count">1 条</span>
+    </div>
+    <div class="card-grid">
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">3</span>
+          <h3 class="card-title">Show HN: Tiny-vLLM——基于 C 和 CUDA 的高性能 LLM 推理引擎</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">🔥 Hacker News 热门</span>
+        </div>
+        <p class="card-summary">Tiny-vLLM 是一款用 C 和 CUDA 编写的高性能大语言模型推理引擎，项目代码已完全开源至 GitHub，为开发者提供轻量高效的本地 LLM 部署方案。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://github.com/jmaczan/tiny-vllm" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 3. 行业动态 -->
+  <section class="section" id="sec-industry">
+    <div class="section-header">
+      <span class="section-icon">🌐</span>
+      <h2 class="section-title">行业动态</h2>
+      <span class="section-count">6 条</span>
+    </div>
+    <div class="card-grid">
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">4</span>
+          <h3 class="card-title">xAI 放弃 JAX GPU，转向自研 C 语言训练框架</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">🐦 X：SemiAnalysis</span>
+        </div>
+        <p class="card-summary">xAI 宣布放弃 JAX NVIDIA GPU 方案，改用 Grok Build "氛围编程"自研 C 训练框架。据报道其 JAX 堆栈 MFU 低于 10%，NVIDIA JAX 团队两年支持宣告失败。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://x.com/SemiAnalysis_/status/2060571944575963482" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">5</span>
+          <h3 class="card-title">AI 骗子用虚假黑人形象在 TikTok 上售卖 Shein 劣质商品</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">📰 The Verge：AI</span>
+        </div>
+        <p class="card-summary">卖家通过 AI 生成虚假黑人形象，在社交平台扮演手工艺人，以煽情方式推销实为代发货的批量生产劣质品，引发对 AI 虚拟网红滥用的广泛关注。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://www.theverge.com/ai-artificial-intelligence/938844/ai-tiktok-shop-blackface-shein-dropshipping" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">6</span>
+          <h3 class="card-title">新加坡防务论坛：AI 风险已超越核武器威胁</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">📊 Bloomberg Technology</span>
+        </div>
+        <p class="card-summary">新加坡防务论坛专家警告，AI 可大幅压缩战略决策反应时间，使决策者陷入草率行动的危险，对全球战略稳定构成超越核武器的潜在威胁。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://www.bloomberg.com/news/articles/2026-05-30/ai-dangers-eclipse-nuclear-weapons-at-singapore-defense-forum" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">7</span>
+          <h3 class="card-title">软银将在法国投资高达 750 亿欧元建设 AI 数据中心</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">📊 Bloomberg Technology</span>
+        </div>
+        <p class="card-summary">软银集团计划斥资约 750 亿欧元（约 870 亿美元）在法国建设 AI 数据中心基础设施，是迄今为止欧洲最大规模的 AI 单笔投资计划之一。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://www.bloomberg.com/news/articles/2026-05-30/softbank-to-invest-some-75-billion-in-ai-in-france-reports-say" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">8</span>
+          <h3 class="card-title">GitHub Copilot 改按 token 计费，开发者强烈不满</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">🔖 TechCrunch：AI</span>
+        </div>
+        <p class="card-summary">微软 GitHub Copilot 推出基于 token 的新计费模式，取代原有订阅制度，引发开发者社区广泛担忧，被认为可能大幅推高实际使用成本。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://techcrunch.com/2026/05/30/what-a-joke-github-copilots-new-token-based-billing-spurs-consternation-among-devs" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">9</span>
+          <h3 class="card-title">阿里云与 Qwen 成为 UEFA 多年全球独家 AI 合作伙伴</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">🐦 X：阿里云 Alibaba Cloud</span>
+        </div>
+        <p class="card-summary">阿里云与 Qwen 正式成为 UEFA 独家 AI、云计算及电商合作伙伴，覆盖至 2033 赛季及 UEFA EURO 2028，将利用 Qwen 大模型提升球迷体验。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://x.com/alibaba_cloud/status/2060520586489770167" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 4. 论文研究 -->
+  <section class="section" id="sec-paper">
+    <div class="section-header">
+      <span class="section-icon">📄</span>
+      <h2 class="section-title">论文研究</h2>
+      <span class="section-count">0 条</span>
+    </div>
+    <div class="empty-section">今日暂无论文研究资讯</div>
+  </section>
+
+  <!-- 5. 技巧与观点 -->
+  <section class="section" id="sec-tips">
+    <div class="section-header">
+      <span class="section-icon">💡</span>
+      <h2 class="section-title">技巧与观点</h2>
+      <span class="section-count">5 条</span>
+    </div>
+    <div class="card-grid">
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">10</span>
+          <h3 class="card-title">NVIDIA 或将在六月发布整合 Blackwell GPU 的 ARM 笔记本芯片 N1X</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">🐦 X：阿易 AI Notes</span>
+        </div>
+        <p class="card-summary">NVIDIA、微软与 Arm 三方联动暗示 6 月 1 日发布会将推出与联发科合作的 ARM 笔记本芯片 N1X，整合 Blackwell GPU 与 AI 单元，图形性能媲美 RTX 4070。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://x.com/AYi_AInotes/status/2060779431648547016" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">11</span>
+          <h3 class="card-title">免费领 6 个月 ChatGPT Pro 及 AI 工具使用策略思考</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">🐦 X：阿易 AI Notes</span>
+        </div>
+        <p class="card-summary">OpenAI 向开源维护者提供 6 个月 ChatGPT Pro（价值 $1200），有项目链接即可申请。文章同时梳理"agent 型"与"实习生型"AI 工具的使用差异与适用场景。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://x.com/AYi_AInotes/status/2060740414273941874" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">12</span>
+          <h3 class="card-title">在浏览器中通过 Pyodide 和 Service Worker 运行 Python ASGI 应用</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">📝 Simon Willison 博客</span>
+        </div>
+        <p class="card-summary">作者展示了借助 Pyodide + Service Worker 在浏览器内运行 Python ASGI 应用的新方案，解决了原有 Web Worker 方案无法执行 script 标签 JS 的问题。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://simonwillison.net/2026/May/30/pyodide-asgi-browser" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">13</span>
+          <h3 class="card-title">成本飙升，美国企业开始对 AI 使用实施配给制</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">🔥 Hacker News 热门</span>
+        </div>
+        <p class="card-summary">随着 AI 工具使用成本持续上涨，美国企业纷纷引入限量使用、分级审批等配给机制，标志着 AI 应用策略从追求速度向注重成本效益转变。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://www.wsj.com/tech/ai/corporate-america-is-starting-to-ration-ai-as-cost-skyrockets-1eb99d7a" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="card-num">14</span>
+          <h3 class="card-title">《最后一次技术面试》——Steve Yegge 的 AI 时代洞察</h3>
+        </div>
+        <div class="card-meta">
+          <span class="source-chip">🔥 Hacker News 热门</span>
+        </div>
+        <p class="card-summary">Steve Yegge 在 Medium 发表深度观点文章，探讨 AI 时代传统技术面试的意义变迁与未来走向，在 Hacker News 引发广泛讨论。</p>
+        <div class="card-footer">
+          <a class="read-btn" href="https://steve-yegge.medium.com/the-last-technical-interview-bc13ddcf4564" target="_blank" rel="noopener noreferrer">
+            阅读原文
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 11L11 1M11 1H4M11 1V8"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- =================== FOOTER =================== -->
+<footer>
+  <div class="footer">
+    <p class="footer-text">
+      共 <strong style="color:var(--primary)">14 条</strong> 资讯 &nbsp;·&nbsp;
+      数据来源：<a href="https://aihot.virxact.com" target="_blank" rel="noopener noreferrer">AI HOT (aihot.virxact.com)</a>
+      &nbsp;·&nbsp; 日期：2026-05-31 &nbsp;·&nbsp; 窗口：2026-05-30 → 2026-05-31
+    </p>
+  </div>
+</footer>
+
+<script>
+  // =================== 时间格式化 ===================
+  function formatTime(isoStr) {
+    if (!isoStr) return '';
+    const date = new Date(isoStr);
+    const now = new Date();
+    const diff = now - date;
+    const mins = Math.floor(diff / 60000);
+    const hours = Math.floor(diff / 3600000);
+    const days = Math.floor(diff / 86400000);
+
+    if (mins < 1) return '刚刚';
+    if (mins < 60) return `${mins} 分钟前`;
+    if (hours < 24) {
+      // 判断是否是今天
+      const isToday = date.toDateString() === now.toDateString();
+      const h = date.getHours();
+      const m = String(date.getMinutes()).padStart(2, '0');
+      const period = h < 6 ? '凌晨' : h < 12 ? '上午' : h < 18 ? '下午' : '晚上';
+      const displayH = h > 12 ? h - 12 : h;
+      if (isToday) return `今天${period} ${displayH}:${m}`;
+      return `${hours} 小时前`;
+    }
+    if (days === 1) return '昨天';
+    if (days < 7) return `${days} 天前`;
+    return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+  }
+
+  // =================== Intersection Observer 滚动渐入 ===================
+  const sections = document.querySelectorAll('.section');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+
+  sections.forEach(sec => observer.observe(sec));
+
+  // =================== 平滑激活导航链接 ===================
+  const navLinks = document.querySelectorAll('.nav-link');
+  const sectionEls = Array.from(document.querySelectorAll('section[id]'));
+
+  window.addEventListener('scroll', () => {
+    const scrollPos = window.scrollY + 100;
+    let current = '';
+    sectionEls.forEach(sec => {
+      if (sec.offsetTop <= scrollPos) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.style.color = '';
+      link.style.background = '';
+      link.style.borderColor = '';
+      if (link.getAttribute('href') === '#' + current) {
+        link.style.color = 'var(--primary)';
+        link.style.background = 'rgba(0,201,255,0.12)';
+        link.style.borderColor = 'rgba(0,201,255,0.4)';
+      }
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>
